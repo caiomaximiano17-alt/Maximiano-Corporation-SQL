@@ -45,11 +45,6 @@ Cidade varchar(100) not null
 
 desc Funcionarios;
 
-
-
-
-
-
 create table Departamento(
 id_setor int primary key,
 Nome varchar(100) not null,
@@ -60,10 +55,6 @@ foreign key (nome) references funcionarios(nome)
 
 desc departamento;
 
-
-
-
-
 create table Fornecedores(
 id_fornecedor int auto_increment primary key,
 Nome_fornecedor varchar(100),
@@ -71,10 +62,6 @@ Estado varchar(100) not null
 );
 
 desc fornecedores;
-
-
-
-
 
 create table item_pedido(
 id_pedido int auto_increment primary key,
@@ -86,17 +73,10 @@ Ordem_de_Compra varchar(100) not null,
 foreign key (id_fornecedor) references fornecedores(id_fornecedor)
 );
 
-
-
-
 desc item_pedido;
 
 
 -- Inserir Dados nas tabelas --
-
-
-
-
 
 insert into Funcionarios (Nome, Email, Idade, Estado, Cidade)
 values( 'Caio Maximiano', 'Caiomax@yahoo.com', '23', 'Rio de Janeiro', 'São Gonçalo'),
@@ -106,30 +86,19 @@ values( 'Caio Maximiano', 'Caiomax@yahoo.com', '23', 'Rio de Janeiro', 'São Gon
 	  ('Ismael Maximiano' ,'Ismaelmaximiano@yahoo.com', '51', 'Espirito Santo', 'Vitória');
       
  
- 
- 
  Select*from funcionarios;  
 
-
- 
- 
- insert into departamento (id_setor,Nome,Cargo,Hierarquia)
+insert into departamento (id_setor,Nome,Cargo,Hierarquia)
  values (1, 'Caio Maximiano', 'Ceo', 'Diretoria'),
         (2, 'Sarah Maximiano', 'Advogada', 'Sênior'),
         (3, 'Victor Maximiano', 'Analista de Logística', 'Pleno'),
         (4, 'Sheila Maximiano', 'Gerente', 'Supervisão'),
         (5, 'Ismael Maximiano', 'Diretor Financeiro', 'Executivo');
         
-  
-  
-  
   select*from departamento;   
 
 
-  
-  
-  
-  insert into fornecedores(id_fornecedor, nome_fornecedor, estado)
+   insert into fornecedores(id_fornecedor, nome_fornecedor, estado)
   values('1', 'Informática&cia', 'São Paulo'),
 		('2', 'Produtos de limpeza', 'Rio de Janeiro'),
         ('3', 'Manutenções Pai e Filho', 'Rio de Janeiro'),
@@ -137,12 +106,7 @@ values( 'Caio Maximiano', 'Caiomax@yahoo.com', '23', 'Rio de Janeiro', 'São Gon
         ('5', 'Top Lanches', 'Rio de Janeiro');
         
  
-  
-  
-  Select*from fornecedores;
-
-  
-  
+   Select*from fornecedores;
 
   insert into item_pedido(id_fornecedor,produto,quantidade,preco_unitario,ordem_de_compra)
   values('1', 'Impressora', '5', '1200', 'Sheila Maximiano'),
@@ -157,17 +121,11 @@ values( 'Caio Maximiano', 'Caiomax@yahoo.com', '23', 'Rio de Janeiro', 'São Gon
         ('2', 'Sushi', '3', '120', 'Sarah Maximiano');
         
  
- 
- 
  select*from item_pedido;
  
  
+  -- Unindo as 4 Tabelas --
  
- -- Unindo as 4 Tabelas --
- 
-
-
-
 SELECT 
     i.id_pedido,
     i.Produto,
